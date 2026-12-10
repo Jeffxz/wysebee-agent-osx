@@ -28,7 +28,7 @@ It speaks Wysebee's agent-link protocol with Wysebee Cloud.
 4. The program shows up in Wysebee Agent's window with its whole command line, **waiting**.
    Click **Allow**. Change it in Wysebee later and it waits again.
 5. The agent can now run it. The switch "Let Wysebee run programs on this Mac" pauses
-   everything; **Sign out** (Settings) ends the pairing, and the agent stays in Wysebee.
+   everything; **Sign out** (Account) ends the pairing, and the agent stays in Wysebee.
 
 ### Skills
 
@@ -61,8 +61,9 @@ as the agent sees them. There is nothing to approve: you chose each one here.
 
 ### What else Wysebee may do here (Settings)
 
-The window has three tabs: **Programs** (shown when the agent has programs or skills here),
-**Folders** and **Settings**, in light or dark (Settings → Appearance: System, Light, Dark).
+The window has these tabs: **Account** (signing in, then this Mac's agent and Sign out),
+**Tools**, **Programs** (shown when the agent has programs or skills here), **Folders**,
+**Settings** and **Server**, in light or dark (Settings → Appearance: System, Light, Dark).
 Under Settings, "What Wysebee may do on this Mac", besides running the programs you allow:
 
 - **Run any program**: the agent names a program and its arguments itself. Disk, backup,
