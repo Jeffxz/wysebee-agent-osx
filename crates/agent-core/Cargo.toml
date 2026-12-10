@@ -29,5 +29,5 @@ security-framework = "3"
 
 [dev-dependencies]
 tempfile = "3"
-axum = { version = "0.8", default-features = false, features = ["json", "query", "tokio", "http1"] }
+axum = { version = "0.8", default-features = false, features = ["json", "query", "form", "tokio", "http1"] }
 tokio = { version = "1", features = ["full"] }

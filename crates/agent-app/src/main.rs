@@ -98,6 +98,24 @@ async fn start_pairing(agent: State<'_, Agent>, name: String) -> Result<(), Stri
     agent.start_pairing(&name).await
 }
 
+/// Sign in (or, `sign_up`, make an account) in the person's browser, and pair as `name`.
+#[tauri::command]
+async fn sign_in(agent: State<'_, Agent>, name: String, sign_up: bool) -> Result<(), String> {
+    agent.sign_in(&name, sign_up).await
+}
+
+/// Use the agent the typed name is already; `replace`: take it over from the device that has it.
+#[tauri::command]
+async fn reconnect(agent: State<'_, Agent>, replace: bool) -> Result<(), String> {
+    agent.reconnect(replace).await
+}
+
+#[tauri::command]
+async fn cancel_sign_in(agent: State<'_, Agent>) -> Result<(), String> {
+    agent.cancel_sign_in();
+    Ok(())
+}
+
 #[tauri::command]
 async fn cancel_pairing(agent: State<'_, Agent>) -> Result<(), String> {
     agent.cancel_pairing().await;
@@ -281,6 +299,17 @@ fn main() {
         version: agent_core::VERSION.into(),
         timing: Timing::default(),
         screen: Some(desktop.clone()),
+        // The provider's sign-in page, in the person's default browser: `open` with the address
+        // as its one argument (an https address the core checked).
+        open_url: Arc::new(|url: &str| {
+            let status = std::process::Command::new("/usr/bin/open").arg(url).status().map_err(|e| e.to_string())?;
+            if status.success() {
+                Ok(())
+            } else {
+                Err(format!("open answered {status}"))
+            }
+        }),
+        callback_port: agent_core::signin::CALLBACK_PORT,
     });
     tracing::info!(version = agent_core::VERSION, state_dir = %state_dir.display(), cloud = %agent.cloud().0, "agent_starting");
 
@@ -289,7 +318,7 @@ fn main() {
         .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, None))
         .plugin(tauri_plugin_dialog::init())
         .manage(agent)
-        .invoke_handler(tauri::generate_handler![status, start_pairing, cancel_pairing, allow, revoke, allow_skill, revoke_skill, show_skill_folder, choose_folder, add_folder, update_folder, remove_folder, set_paused, set_any_program, set_screen_control, set_dev_access, set_android_dev, set_ios_dev, unpair, set_cloud_url, set_autostart, set_theme])
+        .invoke_handler(tauri::generate_handler![status, start_pairing, sign_in, reconnect, cancel_sign_in, cancel_pairing, allow, revoke, allow_skill, revoke_skill, show_skill_folder, choose_folder, add_folder, update_folder, remove_folder, set_paused, set_any_program, set_screen_control, set_dev_access, set_android_dev, set_ios_dev, unpair, set_cloud_url, set_autostart, set_theme])
         .setup(move |app| {
             // A menu bar app: no Dock icon, no app menu.
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
