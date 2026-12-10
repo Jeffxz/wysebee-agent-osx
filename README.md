@@ -172,9 +172,13 @@ sign-in the app cannot do (a self-hosted one with an access token) pairs with a 
 the window shows a name field and **Pair**, and you type the code in that Wysebee under
 **Devices**.
 
-Signing in uses the cloud's own Auth0 application (the web config's `client_id`), with
-PKCE, and comes back to `http://127.0.0.1:47823/callback`, where the app listens only while
-you sign in. That address must be an Allowed Callback URL of the application.
+Signing in uses the desktop apps' own Auth0 Native application, which the cloud names in its
+web config (`auth.desktop_client_id`, from its `WYSEBEE_AUTH_DESKTOP_CLIENT_ID`); a cloud
+that names none pairs with a code. It is authorization code + PKCE with **no client
+secret** — none is in this app, and none is needed — and comes back to
+`http://127.0.0.1:47820/callback` (or `47821`, `47822`: the first port free), where the app
+listens only while you sign in. Those three addresses are the application's Allowed
+Callback URLs. No client id, secret or token is in this repository.
 
 To keep a development copy apart from an installed one, move its state folder:
 

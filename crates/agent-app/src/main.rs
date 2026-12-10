@@ -309,7 +309,7 @@ fn main() {
                 Err(format!("open answered {status}"))
             }
         }),
-        callback_port: agent_core::signin::CALLBACK_PORT,
+        callback_ports: agent_core::signin::CALLBACK_PORTS.to_vec(),
     });
     tracing::info!(version = agent_core::VERSION, state_dir = %state_dir.display(), cloud = %agent.cloud().0, "agent_starting");
 
