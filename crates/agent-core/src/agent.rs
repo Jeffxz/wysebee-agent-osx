@@ -1100,8 +1100,11 @@ impl Agent {
             };
             let t = &self.0.opts.timing;
             let status = self.poll_status();
+            // Not connected yet (just started, or the last poll failed): ask without waiting,
+            // so the window says Connected at once rather than when a long poll comes back.
+            let wait = if self.0.rt.lock().unwrap().connected { t.wait_secs } else { 0 };
             let answer = tokio::select! {
-                answer = self.0.client.poll(&link.cloud_url, &link.id, &secret, &status, t.wait_secs, Duration::from_secs(t.wait_secs) + t.grace) => answer,
+                answer = self.0.client.poll(&link.cloud_url, &link.id, &secret, &status, wait, Duration::from_secs(wait) + t.grace) => answer,
                 _ = self.0.kick.notified() => continue,
             };
             // Unpaired or cancelled here while the cloud was asked: the answer is nobody's.
