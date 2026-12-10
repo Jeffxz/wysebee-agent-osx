@@ -276,23 +276,6 @@ function drawTools(s) {
   }
 }
 
-// The Server tab: the address in use, which the field shows unless the person is typing.
-let serverTyped = false;
-function drawServer(s) {
-  const locked = s.state === 'paired' || s.state === 'waiting';
-  $('server-locked').hidden = !locked;
-  $('server-locked').textContent = s.state === 'waiting' ? 'A pairing is under way with this server. Cancel it to switch servers.' : 'This Mac is paired with this server. Sign out (Account) to switch servers.';
-  $('server-url').disabled = locked;
-  $('server-save').disabled = locked;
-  $('server-default').disabled = locked || s.cloud_url_source !== 'saved';
-  $('server-default').textContent = `Use the default (${s.cloud_default || 'https://app.wysebee.com'})`;
-  $('server-url').placeholder = s.cloud_default || '';
-  if (!serverTyped || locked) {
-    serverTyped = false;
-    if (document.activeElement !== $('server-url')) $('server-url').value = s.cloud_url;
-  }
-}
-
 // Show one tab, and remember it.
 function showTab(name) {
   tab = name;
@@ -341,7 +324,7 @@ function draw(s) {
     $('typed-name').textContent = s.name || '';
   }
 
-  // Tabs: Account, Tools, Settings and Server always; Folders once paired; Programs once
+  // Tabs: Account, Tools and Settings always; Folders once paired; Programs once
   // the agent has programs or skills here.
   const any = paired && (s.programs.length > 0 || s.skills.length > 0);
   $('tab-programs').hidden = !any;
@@ -388,7 +371,6 @@ function draw(s) {
   }
   $('autostart').checked = !!s.autostart;
   drawTools(s);
-  drawServer(s);
 
   $('version').textContent = `Wysebee Agent ${s.version}`;
 }
@@ -569,25 +551,6 @@ $('folder-add').addEventListener('click', async () => {
   }
 });
 $('folder-cancel').addEventListener('click', closeFolderForm);
-$('server-url').addEventListener('input', () => { serverTyped = true; });
-$('server-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  showError('');
-  try {
-    await invoke('set_cloud_url', { url: $('server-url').value });
-    serverTyped = false;
-    $('server-url').blur();
-  } catch (e) {
-    // A refusal keeps what was typed, to be corrected.
-    showError(String(e));
-  }
-  await refresh();
-});
-$('server-default').addEventListener('click', async () => {
-  serverTyped = false;
-  $('server-url').blur();
-  await run('set_cloud_url', { url: '' });
-});
 $('folder-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!editing) return;

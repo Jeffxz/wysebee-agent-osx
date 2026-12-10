@@ -63,7 +63,7 @@ as the agent sees them. There is nothing to approve: you chose each one here.
 
 The window has these tabs: **Account** (signing in, then this Mac's agent and Sign out),
 **Tools**, **Programs** (shown when the agent has programs or skills here), **Folders**,
-**Settings** and **Server**, in light or dark (Settings → Appearance: System, Light, Dark).
+and **Settings**, in light or dark (Settings → Appearance: System, Light, Dark).
 Under Settings, "What Wysebee may do on this Mac", besides running the programs you allow:
 
 - **Run any program**: the agent names a program and its arguments itself. Disk, backup,
@@ -166,9 +166,9 @@ this section is what the script does by hand.
 WYSEBEE_CLOUD_URL=https://cloud.example.com cargo run -p agent-app
 ```
 
-Or, while unpaired, enter the address in the window's **Server** tab (https, or http to
-this computer); the saved address wins over the variable, which is only the default ("Use the default" goes
-back to it, else to `https://app.wysebee.com`). Then sign in as above. A cloud whose
+The variable is the only way to pick another cloud (https, or http to this computer); without
+it the app uses `https://app.wysebee.com`, and the window has no setting for it. Then sign
+in as above. A cloud whose
 sign-in the app cannot do (a self-hosted one with an access token) pairs with a code instead:
 the window shows a name field and **Pair**, and you type the code in that Wysebee under
 **Devices**.

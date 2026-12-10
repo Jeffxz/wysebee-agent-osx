@@ -20,7 +20,7 @@
   <main>
     <p id="error" class="banner error" role="alert" hidden></p>
 
-    <!-- The tabs: Account, Tools, Settings and Server always; the rest once paired. -->
+    <!-- The tabs: Account, Tools and Settings always; the rest once paired. -->
     <section id="tabbed">
       <nav class="tabs" role="tablist" aria-label="Wysebee Agent">
         <button id="tab-account" type="button" role="tab" data-tab="account">Account</button>
@@ -28,7 +28,6 @@
         <button id="tab-programs" type="button" role="tab" data-tab="programs">Programs <span id="waiting-count" class="count" hidden></span></button>
         <button id="tab-folders" type="button" role="tab" data-tab="folders">Folders</button>
         <button id="tab-settings" type="button" role="tab" data-tab="settings">Settings</button>
-        <button id="tab-server" type="button" role="tab" data-tab="server">Server</button>
       </nav>
 
       <!-- Account: signing in while unpaired, the code while waiting (a server without a
@@ -275,24 +274,6 @@
             </div>
           </div>
         </div>
-
-      </div>
-
-      <!-- Server: the Wysebee Cloud to pair with. Changed only while unpaired: a link keeps
-           the cloud it was made with. It wins over WYSEBEE_CLOUD_URL, which is only the
-           default ("Use the default"). -->
-      <div id="panel-server" class="panel" role="tabpanel" aria-labelledby="tab-server" hidden>
-        <p class="muted intro">The Wysebee Cloud this Mac signs in to. To use a self-hosted or local Wysebee, enter its address here, then sign in.</p>
-        <p id="server-locked" class="banner" hidden>This Mac is paired with this server. Sign out (Account) to switch servers.</p>
-        <form id="server-form" class="card">
-          <label for="server-url">Wysebee Cloud server</label>
-          <div class="row">
-            <input id="server-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://app.wysebee.com">
-            <button id="server-save" type="submit" class="primary">Save</button>
-          </div>
-          <p class="muted">An https address, or http for this computer (localhost, 127.0.0.1).</p>
-          <div class="row"><button id="server-default" type="button">Use the default</button></div>
-        </form>
       </div>
     </section>
   </main>
